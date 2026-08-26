@@ -23,6 +23,8 @@ scratch CNN · MobileNetV2 · EfficientNet-B0 · ResNet50 · CLIP ViT-B/32 zero-
 | `paper/main.tex` + `paper/references.bib` | IEEEtran paper draft and references |
 | `docs/superpowers/specs/2026-08-26-...-design.md` | Approved design spec |
 | `process/general-plans/` | Implementation plan archive |
+| `NOVELTY_AUDIT.md` | Top-level pointer to the 2026-08-27 novelty audit (read this first on any device) |
+| `research/novelty-audit/` | Full audit: REPORT.md, knowledge_graph.md, brief.md, log.tsv, 8 finding files |
 
 ## Deliverables checklist
 
