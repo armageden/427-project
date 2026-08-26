@@ -1,0 +1,15 @@
+# data & artifacts (never commit datasets or model weights)
+data/
+outputs/
+drive/
+*.pt
+*.pth
+*.ckpt
+
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OS
+.DS_Store

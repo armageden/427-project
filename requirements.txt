@@ -1,0 +1,13 @@
+# Colab preinstalls torch/torchvision/sklearn/pandas/matplotlib/transformers.
+# Only these two typically need explicit installation there:
+kagglehub
+thop
+
+# Full environment (local reproducibility):
+# torch>=2.1
+# torchvision>=0.16
+# scikit-learn>=1.3
+# pandas>=2.0
+# matplotlib>=3.7
+# transformers>=4.40
+# pillow>=10
