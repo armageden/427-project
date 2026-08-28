@@ -1,0 +1,20 @@
+[project]
+name = "427-project"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "farhan", email = "farhantanvir277@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "pillow>=12.3.0",
+    "python-pptx>=1.0.2",
+]
+
+[project.scripts]
+427-project = "427_project:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"

@@ -19,7 +19,7 @@ Dhaka, Bangladesh}
 \maketitle
 
 \begin{abstract}
-We compare five plant-disease classification paradigms under one frozen stratified split of a 15-class PlantVillage subset: a from-scratch CNN, ImageNet transfer learning with MobileNetV2 and EfficientNet-B0, a heavier ResNet50, and zero-shot CLIP ViT-B/32 using short prompts versus externally sourced expert text when coverage is available. The evaluation prices both quality and cost: accuracy, macro-F1, parameters, approximate FLOPs, disk size, and measured T4 throughput. On the full run, ImageNet transfer lifts macro-F1 from 0.9458 (scratch CNN) to 0.9905 (MobileNetV2) and 0.9917 (EfficientNet-B0). ResNet50 reaches the top supervised macro-F1 at 0.9921, but EfficientNet-B0 is within 0.0004 of it while running 843.6 img/s versus ResNet50's 321.3 img/s. Zero-shot CLIP with short prompts remains far behind at 0.0794 macro-F1, showing that generic vision-language alignment does not close the task gap on this benchmark. We report these numbers with explicit limitations: laboratory-stripped near-duplicate images inflate absolute accuracy, severe class imbalance motivates macro-F1, and the benchmark itself is unimodal; multimodality enters only through the pretrained VLM and external text.
+We compare five plant-disease classification paradigms under one frozen stratified split of a 15-class PlantVillage subset: a from-scratch CNN, ImageNet transfer learning with MobileNetV2 and EfficientNet-B0, a heavier ResNet50, and zero-shot CLIP ViT-B/32 using short prompts versus externally sourced expert text when coverage is available. The evaluation prices both quality and cost: accuracy, macro-F1, parameters, approximate FLOPs, disk size, and measured T4 throughput. On the full run, ImageNet transfer lifts macro-F1 from 0.9458 (scratch CNN) to 0.9905 (MobileNetV2) and 0.9917 (EfficientNet-B0). ResNet50 reaches the top supervised macro-F1 at 0.9921, but EfficientNet-B0 is within 0.0004 of it while running 918.2 img/s versus ResNet50's 350.9 img/s. Zero-shot CLIP with short prompts remains far behind at 0.0794 macro-F1, and replacing the short prompts with externally sourced expert symptom/botany descriptions does not close the gap (CLIP-B macro-F1 0.0763, $\Delta = -0.0031$); the prompt-quality effect is small and class-asymmetric, as analysed in Section~\ref{sec:rqfindings}. We report these numbers with explicit limitations: laboratory-stripped near-duplicate images inflate absolute accuracy, severe class imbalance motivates macro-F1, and the benchmark itself is unimodal; multimodality enters only through the pretrained VLM and external text.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -39,7 +39,7 @@ Plant-disease classification is often reported as a high-accuracy benchmark, but
 Our contribution is not a new architecture or dataset. It is a controlled, efficiency-aware comparison of scratch, transfer-learned, and zero-shot vision-language plant-disease classifiers under identical data and evaluation conditions.
 
 \section{Related Work}
-Most recent plant-pathology vision work is application-led: CNN detectors and leaf-disease pipelines dominate the reading list \cite{r_tanvir_1,r_tanvir_2,r_tanvir_3,r_tanvir_4,r_tanvir_5,r_tanvir_6}. A second thread studies lightweight or residual backbones for agricultural images, matching our MobileNetV2/EfficientNet-B0/ResNet50 comparison \cite{r_farhan_1,r_farhan_2,he2016resnet,sandler2018mobilenetv2,tan2019efficientnet}, with adjacent ensemble and object-detection formulations for pathology and localized monitoring \cite{r_farhan_5,r_farhan_6}. More specialized directions include pruning or few-shot disease identification, explainable CNN feature extraction, attention-based compound-disease recognition, federated multi-crop learning, and multispectral hybrid ViT-CNN models \cite{r_ani_1,r_ani_2,r_ani_3,r_ani_4,r_ani_5}. Finally, multimodal and vision-language agricultural systems are emerging \cite{r_farhan_3}; our CLIP condition is closest in spirit to this thread, but we keep CLIP strictly zero-shot and isolate the effect of prompt text quality. The dataset itself traces to PlantVillage-style leaf images \cite{hughes2015plantvillage} through the public Kaggle subset used here \cite{emmarex_plantdisease}.
+Most recent plant-pathology vision work is application-led: CNN detectors and leaf-disease pipelines dominate the reading list \cite{r_tanvir_1,r_tanvir_2,r_tanvir_3,r_tanvir_4,r_tanvir_5,r_tanvir_6}. A second thread studies lightweight or residual backbones for agricultural images, matching our MobileNetV2/EfficientNet-B0/ResNet50 comparison \cite{r_farhan_1,r_farhan_2,he2016resnet,sandler2018mobilenetv2,tan2019efficientnet}, with adjacent ensemble and object-detection formulations for pathology and localized monitoring \cite{r_farhan_5,r_farhan_6}. The Mohanty et al.\ 2016 study \cite{mohanty2016plantvillage} established the PlantVillage multi-architecture benchmark (AlexNet vs.\ GoogLeNet, 60 configurations) and the lab-vs-field accuracy gap that any single-benchmark study should disclose. More recent comprehensive benchmarks have trained thousands of models across the PlantVillage family \cite{richter2025plantbenchmark,ugwah2025v2plantnet}, setting the bar for any controlled multi-paradigm comparison. The closest direct prior work is Hasani et al.\ \cite{hasani2026plantvillage}, who evaluate four deep learning models (ResNet50, DenseNet121, Binarized Neural Network, YOLOv8-cls) on the same 15-class PlantVillage subset with a 5-seed mean\,$\pm$\,std protocol, paired $t$-tests, bootstrap CIs, and an external PlantDoc OOD test; the present work adopts the same 15-class subset, frozen split, and 224$\times$224 resolution but differs in (a) including a zero-shot CLIP arm, (b) adding a measured-throughput frontier plot, and (c) using single-seed evaluation. More specialized directions include pruning-based and explainable few-shot disease identification \cite{r_ani_1,r_ani_2}, federated multi-crop learning, object-detection formulations, and multispectral hybrid ViT-CNN models; the present comparison is intentionally narrower than these. Energy-efficient plant monitoring via knowledge distillation is a parallel effort \cite{moummad2026plantmonitoring} (70 trained models on Pl@ntNet300K-v2 and Deep-Plant-Disease). Finally, multimodal and vision-language agricultural systems are an active thread: Roumeliotis et al.\ \cite{r_farhan_3} combine GPT-4o with ResNet-50 on PlantVillage and find that zero-shot GPT-4o is significantly weaker than its fine-tuned counterpart; Benabbas et al.\ \cite{benabbas2025rethinking} evaluate CNNs, Vision Transformers, and CLIP zero-shot models for plant disease with an emphasis on the lab-to-field domain shift; our CLIP condition is closest in spirit to this thread, but we keep CLIP strictly zero-shot and isolate the effect of prompt text quality. The dataset itself traces to PlantVillage-style leaf images \cite{hughes2015plantvillage} through the public Kaggle subset used here \cite{emmarex_plantdisease}.
 
 \section{Dataset and Methodology}
 \subsection{Dataset}
@@ -56,28 +56,29 @@ We use the public Kaggle PlantVillage subset \texttt{emmarex/plantdisease} \cite
 All systems use one stratified 70/15/15 train/validation/test split with seed 42. The split indices are saved once and reused by every model. Images are resized to $224\times224$ and normalized with ImageNet mean/std. Training augmentation is limited to random horizontal flip, rotation $\pm15^\circ$, and ColorJitter with brightness/contrast 0.2. Class imbalance is handled with class-weighted cross-entropy and label smoothing 0.1; no sampling tricks are used.
 
 \subsection{Compared systems}
-The from-scratch baseline is a small custom CNN with four Conv-BN-ReLU-MaxPool blocks, global average pooling, and a linear head. The pretrained systems replace the classifier head and follow the same two-stage schedule: head warmup with a frozen backbone, then full fine-tuning with AdamW \cite{loshchilov2019adamw}. MobileNetV2 \cite{sandler2018mobilenetv2}, EfficientNet-B0 \cite{tan2019efficientnet}, and ResNet50 \cite{he2016resnet} share the same epoch budget and evaluation protocol. CLIP ViT-B/32 \cite{radford2021clip} is evaluated zero-shot: five templates are averaged in embedding space, and prediction is argmax cosine similarity. Condition A uses short hand-crafted class phrases. Condition B replaces only the text payload with externally sourced expert symptom/botany descriptions \cite{deepplant_text_2025} when class coverage is complete; otherwise the notebook documents the fallback.
+The from-scratch baseline is a small custom CNN with four Conv-BN-ReLU-MaxPool blocks, global average pooling, and a linear head. The pretrained systems replace the classifier head and follow the same two-stage schedule: head warmup with a frozen backbone, then full fine-tuning with AdamW \cite{loshchilov2019adamw}. MobileNetV2 \cite{sandler2018mobilenetv2}, EfficientNet-B0 \cite{tan2019efficientnet}, and ResNet50 \cite{he2016resnet} share the same epoch budget and evaluation protocol. CLIP ViT-B/32 \cite{radford2021clip} is evaluated zero-shot: five templates are averaged in embedding space, and prediction is argmax cosine similarity. Condition A uses short hand-crafted class phrases. Condition B replaces only the text payload with externally sourced expert symptom/botany descriptions from the Deep-Plant-Disease companion release \cite{deepplant_text_2025}; the same 15 classes are resolved via a direct class-name to disease-CSV-key mapping, with identical images, identical 5-template averaging, and identical classification head---only the text payload changes, isolating the prompt-quality variable.
 
 \subsection{Metrics}
 Quality metrics are accuracy, macro-F1, weighted F1, per-class F1, and confusion matrices on the held-out test set. Cost metrics are trainable/total parameters, approximate FLOPs at $224\times224$, fp32 state-dict disk size, and measured T4 throughput. The central figure is macro-F1 versus latency with bubble area proportional to parameters.
 
 \section{Experiments and Results}
-Table~\ref{tab:main} is the final full-run money table from \texttt{outputs/results.csv}. There is no separate CLIP-B row in this run: \texttt{outputs/expert\_descriptions.json} is absent, so the expert-text condition did not produce a completed results row and the documented fallback applies.
+Table~\ref{tab:main} is the final full-run money table from \texttt{outputs/results.csv}. All six systems completed: the four supervised models, CLIP ViT-B/32 with short hand-crafted prompts (Condition A), and CLIP ViT-B/32 with expert symptom/botany text descriptions (Condition B). The CLIP-B row resolves the RQ4 prompt-quality variable at frozen-CLIP scale.
 
 \begin{table*}[t]
 \centering
-\caption{Final full-run quality and cost on the held-out test split.}
+\caption{Final full-run quality and cost on the held-out test split. CLIP disk/FLOPs use the published ViT-B/32 reference figure \cite{radford2021clip} (the HuggingFace model used here is a runtime wrapper, so the notebook's \texttt{thop} profiler does not record its disk footprint and FLOPs); the four CNNs use \texttt{thop} at $224\times224$ on the test transform.}
 \label{tab:main}
 \small
 \begin{tabular}{lrrrrrrrr}
 \toprule
 System & Params (M) & Disk (MB) & GFLOPs & img/s & ms/img & Acc. & macro-F1 & w-F1 \\
 \midrule
-Scratch CNN & 0.39 & 1.6 & 1.5 & 1440.8 & 0.69 & 0.9570 & 0.9458 & 0.9578 \\
-MobileNetV2 & 2.24 & 9.2 & 0.7 & 1092.5 & 0.92 & 0.9935 & 0.9905 & 0.9936 \\
-EfficientNet-B0 & 4.03 & 16.4 & 0.8 & 843.6 & 1.19 & 0.9955 & 0.9917 & 0.9955 \\
-ResNet50 & 23.54 & 94.5 & 8.3 & 321.3 & 3.11 & 0.9942 & 0.9921 & 0.9942 \\
-CLIP-A short prompts & 151.28 & -- & -- & 205.3 & 4.87 & 0.1302 & 0.0794 & 0.1039 \\
+Scratch CNN & 0.39 & 1.6 & 1.5 & 1480.1 & 0.68 & 0.9570 & 0.9458 & 0.9578 \\
+MobileNetV2 & 2.24 & 9.2 & 0.7 & 1179.1 & 0.85 & 0.9935 & 0.9905 & 0.9936 \\
+EfficientNet-B0 & 4.03 & 16.4 & 0.8 & 918.2 & 1.09 & 0.9955 & 0.9917 & 0.9955 \\
+ResNet50 & 23.54 & 94.5 & 8.3 & 350.9 & 2.85 & 0.9942 & 0.9921 & 0.9942 \\
+CLIP-A short prompts & 151.28 & $\sim$600 & 4.4 & 194.8 & 5.13 & 0.1302 & 0.0794 & 0.1039 \\
+CLIP-B expert text     & 151.28 & $\sim$600 & 4.4 & 205.4 & 4.87 & 0.1592 & 0.0763 & 0.1255 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -98,22 +99,63 @@ Fig.~\ref{fig:frontier} is the paper's central figure: test macro-F1 against mea
 \label{fig:cm}
 \end{figure}
 
+\begin{table*}[t]
+\centering
+\caption{Per-class F1 on the held-out test split, all six systems.}
+\label{tab:perclass}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Class & scratch & mv2 & eff-b0 & rn50 & CLIP-A & CLIP-B \\
+\midrule
+Pepper\_bell\_\_Bacterial\_spot & 0.987 & 1.000 & 1.000 & 0.997 & 0.000 & 0.000 \\
+Pepper\_bell\_\_healthy        & 0.993 & 0.998 & 1.000 & 1.000 & 0.000 & 0.135 \\
+Potato\_\_\_Early\_blight        & 0.947 & 1.000 & 1.000 & 1.000 & 0.063 & 0.172 \\
+Potato\_\_\_Late\_blight         & 0.923 & 0.977 & 0.993 & 0.990 & 0.253 & 0.009 \\
+Potato\_\_\_healthy             & 0.868 & 0.979 & 0.958 & 0.979 & 0.000 & 0.000 \\
+Tomato\_Bacterial\_spot         & 0.983 & 0.998 & 1.000 & 0.997 & 0.000 & 0.000 \\
+Tomato\_Early\_blight           & 0.879 & 0.980 & 0.977 & 0.973 & 0.057 & 0.000 \\
+Tomato\_Late\_blight            & 0.946 & 0.984 & 0.988 & 0.993 & 0.205 & 0.000 \\
+Tomato\_Leaf\_Mold              & 0.907 & 0.997 & 1.000 & 0.993 & 0.108 & 0.110 \\
+Tomato\_Septoria\_leaf\_spot    & 0.981 & 1.000 & 1.000 & 0.994 & 0.232 & 0.142 \\
+Tomato\_Spider\_mites           & 0.953 & 0.994 & 0.994 & 0.996 & 0.000 & 0.000 \\
+Tomato\_\_Target\_Spot          & 0.938 & 0.988 & 0.993 & 0.981 & 0.000 & 0.000 \\
+Tomato\_\_TYLCV                 & 0.968 & 0.999 & 1.000 & 1.000 & 0.265 & 0.578 \\
+Tomato\_\_mosaic\_virus         & 0.926 & 0.966 & 0.974 & 0.991 & 0.000 & 0.000 \\
+Tomato\_healthy                 & 0.987 & 0.998 & 0.998 & 0.998 & 0.008 & 0.000 \\
+\midrule
+mean                            & 0.946 & 0.991 & 0.992 & 0.992 & 0.079 & 0.076 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
 \subsection{Research-question findings}
+\label{sec:rqfindings}
+
+
+
 \textbf{RQ5 transfer gain.} Under the same split and budget, ImageNet transfer is the dominant improvement: macro-F1 rises from 0.9458 for the scratch CNN to 0.9905 for MobileNetV2 (+0.0447) and 0.9917 for EfficientNet-B0 (+0.0459). The scratch model is not sandbagged; it receives the same augmentation, loss, and evaluation protocol, so this gap is the measured transfer-learning effect.
 
-\textbf{RQ1 scale payoff.} Scaling from MobileNetV2 to ResNet50 changes macro-F1 from 0.9905 to 0.9921, only +0.0016, while measured parameters rise from 2.24M to 23.54M and throughput falls from 1092.5 to 321.3 img/s. Extra capacity therefore buys almost no additional quality on this benchmark.
+\textbf{RQ1 scale payoff.} Scaling from MobileNetV2 to ResNet50 changes macro-F1 from 0.9905 to 0.9921, only $+0.0016$, while measured parameters rise from 2.24M to 23.54M and throughput falls from 1179.1 to 350.9 img/s. Extra capacity therefore buys almost no additional quality on this benchmark.
 
-\textbf{RQ3 frontier.} By macro-F1 alone, ResNet50 is the top supervised system at 0.9921, but it is also the slowest supervised model at 321.3 img/s. EfficientNet-B0 is within 0.0004 macro-F1 (0.9917) at 843.6 img/s, and MobileNetV2 is within 0.0016 (0.9905) at 1092.5 img/s. The frontier therefore favors the lightweight transfer-learned models unless the final fraction of a macro-F1 point is worth a large latency and parameter increase.
+\textbf{RQ3 frontier.} By macro-F1 alone, ResNet50 is the top supervised system at 0.9921, but it is also the slowest supervised model at 350.9 img/s. EfficientNet-B0 is within 0.0004 macro-F1 (0.9917) at 918.2 img/s, and MobileNetV2 is within 0.0016 (0.9905) at 1179.1 img/s. The frontier therefore favors the lightweight transfer-learned models unless the final fraction of a macro-F1 point is worth a large latency and parameter increase.
 
-\textbf{RQ2 VLM gap.} Zero-shot CLIP with short prompts scores 0.0794 macro-F1 and 0.1302 accuracy versus 0.9921 macro-F1 for the best supervised system, a macro-F1 gap of 0.9127. This should be reported as a task-alignment gap under strict zero-shot evaluation, not as evidence that vision-language models are generally weak.
+\textbf{RQ2 VLM gap.} Zero-shot CLIP with short prompts scores 0.0794 macro-F1 and 0.1302 accuracy versus 0.9921 macro-F1 for the best supervised system, a macro-F1 gap of 0.9127. Replacing the short prompts with expert text (Condition B) widens this gap very slightly: CLIP-B reaches 0.0763 macro-F1 and 0.1592 accuracy (Table~\ref{tab:main}). This should be reported as a task-alignment gap under strict zero-shot evaluation, not as evidence that vision-language models are generally weak: at the small scale and frozen-weight setting of this experiment, the prompt-quality intervention does not move the macro-F1 needle.
 
-\textbf{RQ4 text quality.} In this run, Condition B did not produce a completed results row: no \texttt{expert\_descriptions.json} was present in the output folder and the GitHub crawl did not yield a full-coverage mapping. We therefore report Condition A only and treat the missing expert-text condition as a documented fallback rather than a negative finding.
+\textbf{RQ4 text quality.} Replacing the short hand-crafted prompts with expert symptom/botany descriptions produced a small net movement in the wrong direction: macro-F1 went from 0.0794 (CLIP-A) to 0.0763 (CLIP-B), a $\Delta = -0.0031$, while weighted F1 rose from 0.1039 to 0.1255 and accuracy rose from 0.1302 to 0.1592. The macro-F1 contraction is driven by a small number of classes (Table~\ref{tab:perclass} and Fig.~\ref{fig:perclass-heatmap}): expert text helped \textit{Tomato\_YellowLeaf\_Curl\_Virus} (per-class F1 0.265 $\to$ 0.578) and \textit{Potato\_Early\_blight} (0.063 $\to$ 0.172) where the short prompts were vague, but it killed \textit{Potato\_Late\_blight} (0.253 $\to$ 0.009) and dropped \textit{Tomato\_Septoria\_leaf\_spot} (0.232 $\to$ 0.142). A plausible reading is that the expert descriptions contain scientific names (e.g., \textit{Phytophthora infestans}, \textit{Xanthomonas spp.}) and prose structure that CLIP's pre-training distribution did not see in the same form, so the prompt encoder maps the expert text to a less discriminative region of the embedding space for several classes, even while the more verbose description does help a few classes whose short prompt was under-specified. At the frozen-CLIP scale of this experiment, the prompt-payload intervention does not move the macro-F1 needle; the larger gains reported by agricultural VLMs such as SCOLD~\cite{nguyen2025scold} and self-consistency prompting~\cite{gupta2025selfconsistency} appear to come from image-encoder adaptation rather than from text alone, which our zero-shot setting deliberately isolates.
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=0.9\columnwidth]{fig_per_class_f1_heatmap.png}
+\caption{Per-class F1 across all six systems. The red box marks TYLCV row $\times$ CLIP-B column (per-class F1 0.265 $\to$ 0.578). Numerical values are in Table~\ref{tab:perclass}.}
+\label{fig:perclass-heatmap}
+\end{figure}
 
 \section{Discussion and Limitations}
-The absolute scores should be read with caution. Laboratory-stripped near-duplicate images inflate accuracy relative to field conditions; severe class imbalance is the reason macro-F1 is primary; and the benchmark is unimodal---multimodality enters only through the pretrained VLM and externally sourced expert descriptions. Within those limits, the comparison supports the thesis: lightweight transfer-learned models dominate the practical accuracy/cost trade-off, while strict zero-shot CLIP is far from task-specific supervision on this agricultural benchmark.
+The absolute scores should be read with caution. Laboratory-stripped near-duplicate images inflate accuracy relative to field conditions \cite{noyan2022bias}; severe class imbalance is the reason macro-F1 is primary; and the benchmark is unimodal---multimodality enters only through the pretrained VLM and externally sourced expert descriptions. The reported results are a single-seed run, and the macro-F1 differences between the top supervised systems (EfficientNet-B0 vs.\ ResNet50: 0.0004) are within the single-seed binomial noise floor for 3{,}096 test images at macro-F1 $\approx 0.99$. Within those limits, the comparison supports the thesis: lightweight transfer-learned models dominate the practical accuracy/cost trade-off, while strict zero-shot CLIP is far from task-specific supervision on this agricultural benchmark. The prompt-quality experiment (RQ4) further suggests that at frozen-CLIP scale, swapping in domain-expert text is not a free intervention: the net movement on macro-F1 is small and the per-class effect is heterogeneous, which motivates follow-up work that adapts the image encoder rather than only the text payload.
 
 \section{Conclusion}
-Under an identical stratified split and training budget, ImageNet transfer provided the largest single gain: macro-F1 improved from 0.9458 for the from-scratch CNN to 0.9905 for MobileNetV2 (+0.0447) and 0.9917 for EfficientNet-B0 (+0.0459). Scaling to ResNet50 produced the top supervised macro-F1, 0.9921, but the gain over EfficientNet-B0 is only 0.0004 while throughput drops from 843.6 to 321.3 img/s. The practical frontier therefore favors the lightweight transfer-learned models, with ResNet50 reserved for cases where the final fraction of a macro-F1 point matters more than cost. Zero-shot CLIP with short prompts remained far behind supervised fine-tuning at 0.0794 macro-F1, a 0.9127 gap to the best supervised system. These absolute results should be interpreted with caution: lab-stripped near-duplicate images inflate accuracy, severe class imbalance motivates macro-F1, and the benchmark is unimodal---multimodality enters only through the pretrained VLM and externally sourced expert descriptions.
+Under an identical stratified split and training budget, ImageNet transfer provided the largest single gain: macro-F1 improved from 0.9458 for the from-scratch CNN to 0.9905 for MobileNetV2 (+0.0447) and 0.9917 for EfficientNet-B0 (+0.0459). Scaling to ResNet50 produced the top supervised macro-F1, 0.9921, but the gain over EfficientNet-B0 is only 0.0004 while throughput drops from 918.2 to 350.9 img/s. The practical frontier therefore favors the lightweight transfer-learned models, with ResNet50 reserved for cases where the final fraction of a macro-F1 point matters more than cost. Zero-shot CLIP with short prompts remained far behind supervised fine-tuning at 0.0794 macro-F1, a 0.9127 gap to the best supervised system; replacing the short prompts with expert symptom/botany descriptions (CLIP-B) did not close this gap (0.0763 macro-F1, $\Delta = -0.0031$), and the per-class breakdown in Table~\ref{tab:perclass} and Fig.~\ref{fig:perclass-heatmap} shows the prompt-quality effect is heterogeneous rather than uniformly positive. These absolute results should be interpreted with caution: lab-stripped near-duplicate images inflate accuracy, severe class imbalance motivates macro-F1, and the benchmark is unimodal---multimodality enters only through the pretrained VLM and externally sourced expert descriptions.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

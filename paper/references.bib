@@ -14,9 +14,9 @@
 }
 
 @misc{deepplant_text_2025,
-  title        = {Deep-Plant-Disease Dataset Is All You Need for Plant Disease Identification: Text Descriptions},
+  title        = {Deep-Plant-Disease Dataset Is All You Need for Plant Disease Identification},
   howpublished = {\url{https://github.com/abelchai/Deep-Plant-Disease-Dataset-Is-All-You-Need-for-Plant-Disease-Identification}},
-  note         = {Expert symptom/botany text descriptions used only for the zero-shot text-payload condition. Accessed: 2026-08-26}
+  note         = {ACM MM 2025. Text descriptions used as the expert-text payload for the CLIP-B condition. Accessed: 2026-08-26}
 }
 
 @inproceedings{he2016resnet,
@@ -56,6 +56,110 @@
   author    = {Loshchilov, Ilya and Hutter, Frank},
   booktitle = {International Conference on Learning Representations},
   year      = {2019}
+}
+
+@article{hasani2026plantvillage,
+  author        = {Hasani, Zirije and Fondaj, Jakup and Bytyqi, Dionesa and Misini, Sufjan},
+  title         = {Comparative evaluation of deep learning models for plant disease classification with edge-aware performance analysis},
+  journal       = {PLOS One},
+  volume        = {21},
+  number        = {6},
+  pages         = {e0349901},
+  year          = {2026},
+  publisher     = {Public Library of Science},
+  doi           = {10.1371/journal.pone.0349901},
+  note          = {Same 15-class PlantVillage subset, same 20{,}639 images, same 70/15/15 stratified split as the present work. Cited for the controlled-comparison methodology the present work extends.}
+}
+
+@article{benabbas2025rethinking,
+  author        = {Benabbas, Wassim and Brahimi, Mohammed and Akhrouf, Samir and Fortas, Bilal},
+  title         = {Rethinking Plant Disease Diagnosis: Bridging the Academic-Practical Gap with Vision Transformers and Zero-Shot Learning},
+  journal       = {arXiv preprint arXiv:2511.18989},
+  year          = {2025},
+  eprint        = {2511.18989},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CV},
+  note          = {Direct prior art for the present VLM arm: CNNs + ViTs + CLIP zero-shot on plant disease, with a lab-to-field domain-shift focus.}
+}
+
+@article{nguyen2025scold,
+  author        = {Nguyen Quoc, Khang and Le Thi Thu, Lan and Quach, Luyl-Da},
+  title         = {A Vision-Language Foundation Model for Leaf Disease Identification},
+  journal       = {Expert Systems with Applications},
+  year          = {2025},
+  doi           = {10.1016/j.eswa.2025.130084},
+  eprint        = {2505.07019},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CV},
+  note          = {Context-aware VLM trained on 186{,}000 image-caption pairs; outperforms OpenAI-CLIP-L on zero-shot leaf disease. Anchor citation for the present RQ4 discussion.}
+}
+
+@article{gupta2025selfconsistency,
+  author        = {Gupta, Mihir and Mangla, Abhay and Greer, Ross and Desai, Pratik},
+  title         = {Self-Consistency in Vision-Language Models for Precision Agriculture: Multi-Response Consensus for Crop Disease Management},
+  journal       = {arXiv preprint arXiv:2507.08024},
+  year          = {2025},
+  eprint        = {2507.08024},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CV},
+  note          = {Prompt-based expert evaluation improves maize leaf disease accuracy from 82.2\% to 87.8\%. Closest published analogue of the present RQ4 prompt-quality isolation.}
+}
+
+@article{richter2025plantbenchmark,
+  author        = {Richter, David J. and Kim, Kyungbaek},
+  title         = {Assessing the performance of domain-specific models for plant leaf disease classification: a comprehensive benchmark of transfer-learning on open datasets},
+  journal       = {Scientific Reports},
+  volume        = {15},
+  number        = {1},
+  pages         = {18973},
+  year          = {2025},
+  publisher     = {Nature Publishing Group},
+  doi           = {10.1038/s41598-025-03235-w},
+  note          = {23 architectures $\times$ 18 datasets $\times$ 2 training modes $\times$ 5 repetitions = 4{,}140 trained models. Cited as the large-scale reference for the present single-dataset comparison.}
+}
+
+@article{ugwah2025v2plantnet,
+  author        = {Ugwah, Vincent Nnamdi and Abolghasemi, Vahid},
+  title         = {Optimised MobileNet for very lightweight and accurate plant leaf disease detection (V\textsuperscript{2}PlantNet)},
+  journal       = {Scientific Reports},
+  volume        = {15},
+  number        = {1},
+  pages         = {43690},
+  year          = {2025},
+  publisher     = {Nature Publishing Group},
+  doi           = {10.1038/s41598-025-27393-z},
+  note          = {V\textsuperscript{2}PlantNet vs 7 SOTA baselines (ResNet-50, InceptionV3, MobileNet family, ViT comparators) on PlantVillage 38 classes with FLOPs/memory/inference time reported. Cited for the lightweight-vs-heavyweight efficiency framing.}
+}
+
+@misc{mohanty2016plantvillage,
+  author        = {Mohanty, Sharada P. and Hughes, David P. and Salath{\'e}, Marcel},
+  title         = {Using Deep Learning for Image-Based Plant Disease Detection},
+  howpublished = {Frontiers in Plant Science 7:1419},
+  year          = {2016},
+  doi           = {10.3389/fpls.2016.01419},
+  note          = {Foundational PlantVillage CNN comparison (AlexNet vs.\ GoogLeNet, 60 experimental configurations). Establishes the lab-vs-field accuracy gap that motivates single-benchmark limitations sections.}
+}
+
+@article{moummad2026plantmonitoring,
+  author        = {Moummad, Ilyass and Bensaid, Reda and Zaher, Kawtar and Go{\"e}au, Herv{\'e} and Lombardo, Jean-Christophe and Salmon, Joseph and Bonnet, Pierre and Joly, Alexis},
+  title         = {Energy-Efficient Plant Monitoring via Knowledge Distillation},
+  journal       = {arXiv preprint arXiv:2604.27178 v2},
+  year          = {2026},
+  eprint        = {2604.27178},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CV},
+  note          = {70 trained models on Pl@ntNet300K-v2 and Deep-Plant-Disease. The primary publication of the Deep-Plant-Disease dataset cited in the present CLIP-B condition.}
+}
+
+@article{noyan2022bias,
+  author        = {Noyan, Mehmet Alican},
+  title         = {Uncovering bias in the PlantVillage dataset},
+  journal       = {arXiv preprint arXiv:2206.04374},
+  year          = {2022},
+  eprint        = {2206.04374},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CV},
+  note          = {Demonstrates that 8 background pixels alone yield 49\% accuracy on 38-class PlantVillage, indicating lab-image shortcut learning. Cited in the present Limitations.}
 }
 
 % ---- Team reading sheet (provided as TSV). Entries keep the sheet title and URL;
@@ -110,9 +214,15 @@
 }
 
 @misc{r_farhan_3,
-  title        = {Multimodal Vision-Language Models in Precision Agriculture},
-  howpublished = {\url{https://arxiv.org/abs/2504.20419}},
-  note         = {Reading-sheet entry; accessed: 2026-08-26}
+  author        = {Roumeliotis, Konstantinos I. and Sapkota, Ranjan and Karkee, Manoj and Tselikas, Nikolaos D. and Nasiopoulos, Dimitrios K.},
+  title         = {Plant Disease Detection through Multimodal Large Language Models and Convolutional Neural Networks},
+  journal       = {arXiv preprint arXiv:2504.20419},
+  year          = {2025},
+  eprint        = {2504.20419},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CV},
+  howpublished  = {\url{https://arxiv.org/abs/2504.20419}},
+  note          = {Accessed: 2026-08-26}
 }
 
 @misc{r_farhan_5,
@@ -122,9 +232,16 @@
 }
 
 @misc{r_farhan_6,
-  title        = {Real-time Object Detection for Localized Crop Monitoring},
-  howpublished = {\url{https://www.mdpi.com/2076-0817/13/12/1032}},
-  note         = {Reading-sheet entry; accessed: 2026-08-26}
+  author        = {Ghafar, Abdul and Chen, Caikou},
+  title         = {Visualizing Plant Disease Distribution and Evaluating Model Performance for Deep Learning Classification with YOLOv8},
+  journal       = {Pathogens},
+  volume        = {13},
+  number        = {12},
+  pages         = {1032},
+  year          = {2024},
+  doi           = {10.3390/pathogens13121032},
+  howpublished  = {\url{https://www.mdpi.com/2076-0817/13/12/1032}},
+  note          = {Accessed: 2026-08-26}
 }
 
 @misc{r_ani_1,
@@ -136,23 +253,5 @@
 @misc{r_ani_2,
   title        = {An Explainable Deep Learning Framework for Few Shot Crop Disease Detection in Rice and Sugarcane using CNN Based Feature Extraction},
   howpublished = {\url{https://pmc.ncbi.nlm.nih.gov/articles/PMC12966294/}},
-  note         = {Reading-sheet entry; accessed: 2026-08-26}
-}
-
-@misc{r_ani_3,
-  title        = {Maize Leaf Compound Disease Recognition Based on Attention Mechanism},
-  howpublished = {\url{https://www.mdpi.com/2077-0472/14/1/74}},
-  note         = {Reading-sheet entry; accessed: 2026-08-26}
-}
-
-@misc{r_ani_4,
-  title        = {Federated Learning with Dynamic Weighted Aggregation for Multi-Crop Disease Detection: A Hybrid CNN-Transformer Approach},
-  howpublished = {\url{https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2026.1751118/full}},
-  note         = {Reading-sheet entry; accessed: 2026-08-26}
-}
-
-@misc{r_ani_5,
-  title        = {Multispectral Plant Disease Detection with Vision Transformer-Convolutional Neural Network Hybrid Approaches},
-  howpublished = {\url{https://pmc.ncbi.nlm.nih.gov/articles/PMC10611079/pdf/sensors-23-08531.pdf}},
   note         = {Reading-sheet entry; accessed: 2026-08-26}
 }
